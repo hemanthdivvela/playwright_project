@@ -33,8 +33,8 @@ export default defineConfig({
     baseURL: process.env.BASE_URL ,
 
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
-    trace: 'on-first-retry',
-    storageState: 'playwright/.auth/user.json',
+    trace: 'on',
+    // storageState: 'playwright/.auth/user.json',
     viewport: { width: 1528, height: 800 },
     launchOptions: {
       slowMo: 3000,
@@ -44,7 +44,7 @@ export default defineConfig({
 
   /* Configure projects for major browsers */
   projects: [
-    {name: 'setup', testMatch: /.auth*\.setup\.ts/},
+    {name: 'setup', testMatch: /.*\.setup\.ts/},
     {
       name: 'chromium',
       use: { 

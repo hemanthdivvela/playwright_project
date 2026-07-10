@@ -19,7 +19,7 @@ test(' Administration page ', async ({page}) => {
   
   const admin = new AdministrationPage(page);
 
-  //await page.goto('http://197.242.68.26/inceis/dashboard',{ waitUntil: 'networkidle'});
+  await page.goto('http://197.242.68.26/inceis/dashboard',{ waitUntil: 'networkidle'});
   await admin.adminMenuClick();
   await page.waitForTimeout(5000);
 
