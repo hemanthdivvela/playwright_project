@@ -14,7 +14,10 @@ setup('Login Setup', async ({ page }) => {
   await page.fill('#Pwd', process.env.CORRECT_PASSWORD!);
   await page.click('button:has-text("Login")',{timeout: 3000});
   
-  expect(page.locator('div.tran-form-container').locator('div').nth(1))
+  await page.getByTitle('eCasManagementSystem.', { exact: true }).waitFor({ state: 'visible', timeout: 5000 });
+  await page.getByTitle('eCasManagementSystem.', { exact: true }).click();
+  await page.getByRole('link', { name: 'Logout' }).waitFor({ state: 'visible', timeout: 5000 });
+  await page.getByRole('link', { name: 'Logout' }).click();
   
 
   await page.context().storageState({ path: authFile });
